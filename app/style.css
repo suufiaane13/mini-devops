@@ -16,6 +16,11 @@ body {
 
 h1, h2 {
     color: #1a4f80;
+    text-align: center;
+}
+
+.container > p {
+    text-align: center;
 }
 
 form {
@@ -38,6 +43,12 @@ button {
     border-radius: 6px;
 }
 
+form button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 220px;
+}
+
 button:hover {
     background: #143d63;
 }
@@ -56,4 +67,15 @@ th, td {
 
 th {
     background: #eef3f8;
+}
+
+.link-delete {
+    color: #c0392b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-delete:hover {
+    text-decoration: underline;
+    color: #962d22;
 }

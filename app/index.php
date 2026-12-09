@@ -1,6 +1,14 @@
 <?php
 require_once 'db.php';
 
+if (isset($_GET['delete'])) {
+    $stmt = $pdo->prepare("DELETE FROM produit WHERE id_produit = ?");
+    $stmt->execute([(int)$_GET['delete']]);
+
+    header('Location: index.php');
+    exit();
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = $_POST['nom'];
     $prix = $_POST['prix'];
@@ -63,6 +71,7 @@ $produits = $pdo->query("
                     <th>Quantité</th>
                     <th>Catégorie</th>
                     <th>Statut</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -74,6 +83,9 @@ $produits = $pdo->query("
                         <td><?= $produit['quantite'] ?></td>
                         <td><?= htmlspecialchars($produit['nom_categorie']) ?></td>
                         <td><?= ($produit['quantite'] > 0) ? 'En stock' : 'Rupture' ?></td>
+                        <td>
+                            <a href="?delete=<?= (int)$produit['id_produit'] ?>" class="link-delete" onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">Supprimer</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
